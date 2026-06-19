@@ -1,0 +1,30 @@
+// zmienne globalne
+#ifndef GK2026_ZMIENNE_H_INCLUDED
+#define GK2026_ZMIENNE_H_INCLUDED
+
+#include <SDL.h>
+
+#define szerokosc 640
+#define wysokosc 400
+
+#define tytul "GK2026 - Projekt - Zespol XX"
+
+extern SDL_Window* window;
+extern SDL_Surface* screen;
+
+extern SDL_Color paleta8[szerokosc*wysokosc];
+extern int ileKolorow;
+
+extern SDL_Color paleta8k[256];
+extern SDL_Color paleta8s[256];
+
+extern int ileKubelkow;
+extern Uint8 obrazekS[320*200];
+extern SDL_Color obrazekK[320*200];
+
+extern Uint8 ostatniTryb;            // 0 = nic jeszcze nie policzono, 1-5 jak w specyfikacji
+extern Uint8 ostatniDithering;       // 0 = brak, 1 = Bayer, 2 = Floyd-Steinberg
+extern SDL_Color* ostatniaPaleta;    // NULL dla trybow 1/2 (narzucona - nie potrzeba)
+extern int ostatniaIlePaletKolorow;  // liczba elementow w ostatniaPaleta
+
+#endif // GK2026_ZMIENNE_H_INCLUDED
